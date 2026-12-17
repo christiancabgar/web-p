@@ -9,8 +9,29 @@
     data: null,
   };
 
+  const siteHeader = document.querySelector(".site-header");
+  const brandLink = document.querySelector(".brand-link");
+
   if (!SUPPORTED_LANGS.includes(state.lang)) {
     state.lang = "ca";
+  }
+
+  // Sincronización de la cabecera compacta al hacer scroll (con histéresis y guarda de recorrido)
+  function updateHeaderScroll() {
+    if (!siteHeader) return;
+    const y = window.scrollY;
+    const isScrolled = siteHeader.classList.contains("scrolled");
+
+    if (isScrolled) {
+      if (y < 8) {
+        siteHeader.classList.remove("scrolled");
+      }
+    } else if (y > 30) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 140) {
+        siteHeader.classList.add("scrolled");
+      }
+    }
   }
 
   // Sincronización inicial con el hash de la URL (#presentacio, #serveis, #galeria)
@@ -34,6 +55,8 @@
     if (updateHash && window.location.hash !== `#${tabId}`) {
       history.replaceState(null, "", `#${tabId}`);
     }
+
+    updateHeaderScroll();
   }
 
   async function loadLanguageData(lang) {
@@ -49,6 +72,7 @@
       document.documentElement.lang = lang;
       banner.classList.add("hidden");
       renderAll();
+      updateHeaderScroll();
     } catch (error) {
       console.error("Error carregant dades:", error);
       banner.textContent =
@@ -242,7 +266,15 @@
     return div.innerHTML;
   }
 
-  // Event listeners de navegación e idiomas
+  // Event listeners de navegación, logo e idiomas
+  if (brandLink) {
+    brandLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      setActiveTab("presentacio");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
   });
@@ -260,7 +292,11 @@
     setActiveTab(getTabFromHash(), false);
   });
 
+  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+  window.addEventListener("resize", updateHeaderScroll, { passive: true });
+
   // Inicialización
   setActiveTab(getTabFromHash(), false);
   loadLanguageData(state.lang);
+  updateHeaderScroll();
 })();
