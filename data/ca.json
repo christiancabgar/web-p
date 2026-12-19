@@ -61,40 +61,39 @@
           {
             "tierLabel": "Gama Essencial",
             "name": "Solista (Violí o Veu)",
-            "price": "Des de 000 €",
+            "price": "Des de 100€",
             "featured": false,
             "summary": "Interpretació íntima i elegant centrada en els moments principals de la cerimònia.",
             "features": [
               "Fins a 6 peces musicals a escollir",
               "Assessorament personalitzat del repertori",
-              "Equip de so autònom inclòs",
               "1 petició especial fora de catàleg"
             ]
           },
           {
             "tierLabel": "Gama Recomanada",
             "name": "Violí & Veu + Còctel",
-            "price": "Des de 000 €",
-            "featured": true,
+            "price": "Des de 200€",
+            "featured": false,
             "summary": "Combinació de violí instrumental i cançons cantades per a cerimònia i aperitiu.",
             "features": [
               "Cerimònia completa + 60 minuts de còctel",
               "Alternança de violí solista i interpretació vocal",
-              "2 peticions especials preparades a mida",
-              "Sonorització completa per a espais interiors o exteriors"
+              "2 peticions especials preparades a mida"
             ]
           },
           {
             "tierLabel": "Gama Gran Format",
-            "name": "Agrupació a Mida",
-            "price": "Des de 000 €",
+            "name": "Agrupacions a mida",
+            "price": "Des de 300€",
             "featured": false,
-            "summary": "Formació ampliada (duo amb piano/guitarra, trio o quartet de corda) per a un impacte sonor superior.",
+            "summary": "Acompanyament al violí/cant amb diferents agrupacions (a acordar amb el client).",
             "features": [
-              "Coordinació integral dels músics",
-              "Arranjaments personalitzats per a l'agrupació",
-              "Cobertura de cerimònia, còctel i entrada al banquet",
-              "Prova de so prèvia amb el lloc de l'esdeveniment"
+              "+ piano",
+              "+ violoncel",
+              "+ guitarra",
+              "+ saxòfon",
+              "Etc."
             ]
           }
         ]
@@ -107,40 +106,38 @@
           {
             "tierLabel": "Gama Essencial",
             "name": "Violí Solista",
-            "price": "Des de 000 €",
+            "price": "Des de 100€",
             "featured": false,
             "summary": "Acompanyament instrumental sobri per a tanatoris, esglésies o cerimònies laiques.",
             "features": [
               "3 a 4 peces clàssiques o significatives",
               "Disponibilitat amb poca antelació",
-              "Adaptació a espais sense presa de corrent",
               "Tracte directe i assessorament musical"
             ]
           },
           {
             "tierLabel": "Gama Ceremonial",
             "name": "Violí i Cant",
-            "price": "Des de 000 €",
-            "featured": true,
+            "price": "Des de 150€",
+            "featured": false,
             "summary": "Intervencions instrumentals i vocals (Ave Maria, peces sacres o cançons commemoratives).",
             "features": [
               "Fins a 5 intervencions durant la cerimònia",
-              "Combinació de violí i veu en directe",
-              "Preparació d'una peça especial de record",
-              "Equip discret d'alta fidelitat"
+              "Combinació de violí i veu en directe"
             ]
           },
           {
             "tierLabel": "Gama Cambra",
-            "name": "Duo o Trio Clàssic",
-            "price": "Des de 000 €",
+            "name": "Agrupacions a mida",
+            "price": "Des de 200€",
             "featured": false,
-            "summary": "Acompanyament amb piano, violoncel o guitarra clàssica per a actes d'homenatge.",
+            "summary": "Acompanyament al violí/cant amb diferents agrupacions (a acordar amb el client).",
             "features": [
-              "Repertori clàssic i contemporani arranjat",
-              "Coordinació musical completa",
-              "Adaptació al protocol de la cerimònia",
-              "Desplaçament i muntatge inclosos"
+              "+ piano",
+              "+ violoncel",
+              "+ guitarra",
+              "+ saxòfon",
+              "Etc."
             ]
           }
         ]
@@ -153,40 +150,37 @@
           {
             "tierLabel": "Gama Còctel",
             "name": "Sessió Ambiental Solista",
-            "price": "Des de 000 €",
+            "price": "Des de 200€",
             "featured": false,
             "summary": "Repertori variat (clàssic, jazz suau, bandes sonores i pop melòdic) en format solista.",
             "features": [
-              "Actuació de 60 a 90 minuts",
-              "Repertori adaptable al ritme de l'esdeveniment",
-              "Equip de so compacte inclòs",
-              "Muntatge ràpid i discret"
+              "Actuació d´aproximadament 60 minuts",
+              "Repertori adaptable al ritme de l'esdeveniment"
             ]
           },
           {
             "tierLabel": "Gama Escènica",
             "name": "Show Violí & Veu",
-            "price": "Des de 000 €",
-            "featured": true,
+            "price": "Des de 250€",
+            "featured": false,
             "summary": "Proposta dinàmica combinant blocs instrumentals i temes cantats en directe.",
             "features": [
               "2 passis de 45 minuts",
-              "Repertori internacional i clàssics moderns",
-              "Posada en escena cuidada",
-              "Sonorització professional inclosa"
+              "Repertori adaptable al ritme de l'esdeveniment"
             ]
           },
           {
             "tierLabel": "Gama Exclusiva",
-            "name": "Ensemble / Agrupació",
-            "price": "Des de 000 €",
+            "name": "Agrupacions a mida",
+            "price": "Des de 400€",
             "featured": false,
-            "summary": "Formació instrumental i vocal a mida per a gales, lliuraments de premis o grans esdeveniments.",
+            "summary": "Acompanyament al violí/cant amb diferents agrupacions (a acordar amb el client).",
             "features": [
-              "Disseny de la formació segons l'espai",
-              "Guió musical sincronitzat amb l'esdeveniment",
-              "Gestió integral dels intèrprets",
-              "Assajos previs inclosos"
+              "+ piano",
+              "+ violoncel",
+              "+ guitarra",
+              "+ saxòfon",
+              "Etc."
             ]
           }
         ]

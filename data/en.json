@@ -61,40 +61,39 @@
           {
             "tierLabel": "Essential Tier",
             "name": "Soloist (Violin or Vocals)",
-            "price": "From €000",
+            "price": "From €100",
             "featured": false,
             "summary": "Intimate and refined performance focused on the core moments of the ceremony.",
             "features": [
               "Up to 6 musical pieces of your choice",
               "Personalized repertoire consultation",
-              "Self-powered sound system included",
               "1 custom song request outside the catalog"
             ]
           },
           {
             "tierLabel": "Recommended Tier",
-            "name": "Violin & Vocals + Cocktail",
-            "price": "From €000",
-            "featured": true,
+            "name": "Violin & Voice + Cocktail",
+            "price": "From €200",
+            "featured": false,
             "summary": "A blend of instrumental violin and live vocals across both ceremony and cocktail reception.",
             "features": [
               "Full ceremony + 60-minute cocktail set",
               "Alternating solo violin and vocal pieces",
-              "2 custom song requests arranged to order",
-              "Full sound setup for indoor or outdoor venues"
+              "2 custom song requests arranged to order"
             ]
           },
           {
             "tierLabel": "Grand Format Tier",
-            "name": "Bespoke Ensemble",
-            "price": "From €000",
+            "name": "Bespoke Ensembles",
+            "price": "From €300",
             "featured": false,
-            "summary": "Expanded lineup (piano/guitar duo, string trio, or quartet) for a richer acoustic presence.",
+            "summary": "Violin/vocal accompaniment with various ensembles (to be agreed upon with the client).",
             "features": [
-              "Full coordination of all musicians",
-              "Custom arrangements for the ensemble",
-              "Coverage for ceremony, cocktail, and reception entrance",
-              "On-site soundcheck prior to the event"
+              "+ piano",
+              "+ cello",
+              "+ guitar",
+              "+ saxophone",
+              "Etc."
             ]
           }
         ]
@@ -107,40 +106,38 @@
           {
             "tierLabel": "Essential Tier",
             "name": "Solo Violin",
-            "price": "From €000",
+            "price": "From €100",
             "featured": false,
             "summary": "Understated instrumental accompaniment for chapels, churches, or secular services.",
             "features": [
               "3 to 4 classical or meaningful pieces",
               "Short-notice availability",
-              "Battery-powered setup for venues without power",
               "Direct, empathetic musical guidance"
             ]
           },
           {
             "tierLabel": "Ceremonial Tier",
-            "name": "Violin & Vocals",
-            "price": "From €000",
-            "featured": true,
+            "name": "Violin & Voice",
+            "price": "From €150",
+            "featured": false,
             "summary": "Instrumental and vocal pieces (Ave Maria, sacred works, or commemorative songs).",
             "features": [
               "Up to 5 musical interventions during the service",
-              "Combination of live violin and vocals",
-              "Preparation of a dedicated tribute piece",
-              "Discreet high-fidelity sound equipment"
+              "Combination of live violin and vocals"
             ]
           },
           {
             "tierLabel": "Chamber Tier",
-            "name": "Classical Duo or Trio",
-            "price": "From €000",
+            "name": "Bespoke Ensembles",
+            "price": "From €200",
             "featured": false,
-            "summary": "Accompaniment with piano, cello, or classical guitar for formal memorial services.",
+            "summary": "Violin/vocal accompaniment with various ensembles (to be agreed upon with the client).",
             "features": [
-              "Arranged classical and contemporary repertoire",
-              "Complete musical coordination",
-              "Seamless alignment with service protocol",
-              "Travel and setup included"
+              "+ piano",
+              "+ cello",
+              "+ guitar",
+              "+ saxophone",
+              "Etc."
             ]
           }
         ]
@@ -153,40 +150,37 @@
           {
             "tierLabel": "Cocktail Tier",
             "name": "Solo Ambient Set",
-            "price": "From €000",
+            "price": "From €200",
             "featured": false,
             "summary": "Versatile repertoire (classical, smooth jazz, film scores, and melodic pop) in solo format.",
             "features": [
-              "60 to 90-minute live performance",
-              "Repertoire adapted to the pace of the event",
-              "Compact sound system included",
-              "Quick, discreet setup"
+              "About 60-minute live performance",
+              "Repertoire adapted to the pace of the event"
             ]
           },
           {
             "tierLabel": "Stage Tier",
-            "name": "Violin & Vocals Showcase",
-            "price": "From €000",
-            "featured": true,
+            "name": "Violin & Voice Showcase",
+            "price": "From €250",
+            "featured": false,
             "summary": "Dynamic live set combining instrumental blocks and featured vocal performances.",
             "features": [
               "Two 45-minute sets",
-              "International repertoire & modern classics",
-              "Polished stage presentation",
-              "Professional sound reinforcement included"
+              "Repertoire adapted to the pace of the event"
             ]
           },
           {
             "tierLabel": "Exclusive Tier",
-            "name": "Custom Ensemble",
-            "price": "From €000",
+            "name": "Bespoke Ensembles",
+            "price": "From €400",
             "featured": false,
-            "summary": "Tailored instrumental and vocal ensemble for galas, award ceremonies, or flagship events.",
+            "summary": "Violin/vocal accompaniment with various ensembles (to be agreed upon with the client).",
             "features": [
-              "Lineup designed around venue acoustics",
-              "Musical cue sheet synced with event schedule",
-              "End-to-end artist management",
-              "Pre-event rehearsals included"
+              "+ piano",
+              "+ cello",
+              "+ guitar",
+              "+ saxophone",
+              "Etc."
             ]
           }
         ]
