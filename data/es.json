@@ -5,29 +5,44 @@
   },
   "nav": {
     "presentation": "Presentación",
+    "education": "Formación",
     "services": "Servicios y Tarifas",
     "gallery": "Galería"
   },
   "presentation": {
-    "eyebrow": "Trayectoria y Perfil Artístico",
+    "eyebrow": "Perfil Artístico",
     "title": "Sensibilidad clásica y versatilidad musical para momentos irrepetibles",
     "photoUrl": "assets/portrait.jpeg",
     "photoAlt": "Retrato de Paula Balbín con violín",
     "photoPlaceholder": "Espacio para fotografía de retrato",
     "specialties": [
       "Violín y canto clásico (ESMUC)",
-      "Música sinfónica y de cámara",
-      "Fusiones modernas (Big Band, electrónica y audiovisual)",
-      "Más de 5 años de experiencia en ceremonias y eventos"
+      "Sensibilidad y cercanía en directo",
+      "Propuestas personalizadas para cada ocasión"
     ],
     "paragraphs": [
       "Soy Paula Balbín, violinista y cantante, actualmente en el último curso de mis estudios superiores de música en la Escola Superior de Música de Catalunya (ESMUC), donde curso la especialidad de violín y canto clásico, como segundo instrumento.",
-      "Mi trayectoria musical se ha desarrollado principalmente dentro del ámbito de la música clásica, una formación que me ha permitido crecer como intérprete y adquirir una sólida base técnica y artística. A lo largo de estos años he tenido la oportunidad de formar parte de diferentes orquestas sinfónicas, entre ellas la Orquestra Simfònica del Vallès (OSV), la Jove Orquestra Nacional de Catalunya (JONC), la Jove Orquestra Simfònica de Barcelona (JOSB) y la Orquesta Sinfónica de la ESMUC. Estas experiencias me han permitido trabajar bajo la dirección de diferentes maestros y participar en proyectos de gran riqueza musical y artística.",
-      "También he desarrollado una importante trayectoria en el ámbito de la música de cámara, así como la oportunidad de ampliar mi formación mediante clases magistrales y encuentros musicales con intérpretes y profesores de reconocido prestigio, como Vlad Stanculeasa, Helena Satué, Kennedy Moretti, Rosalia Lasheras, Abel Tomàs y Arnau Tomàs, entre otros.",
-      "Aunque mi formación es fundamentalmente clásica, siempre me ha interesado explorar otros lenguajes y posibilidades musicales. He participado en proyectos que combinan la música clásica con estilos modernos, como formaciones de big band con sección de cuerda, propuestas que fusionan la música clásica con la electrónica y el techno junto a DJ, y otros formatos que buscan romper las fronteras entre géneros. También he tenido la oportunidad de llevar mi música a la televisión, participando en proyectos audiovisuales y musicales.",
-      "Paralelamente a mi formación académica, llevo más de cinco años trabajando como músico en ceremonias y acontecimientos especiales. Esta experiencia ocupa un lugar muy importante en mi trayectoria, ya que me ha permitido comprender el valor de la música como vehículo de emociones y como parte de momentos irrepetibles.",
       "Me apasiona poder acompañar a las personas en instantes significativos de sus vidas, poniendo mi sensibilidad y mi experiencia musical al servicio de cada ocasión. Creo que la música tiene la capacidad de dar voz a aquello que a veces las palabras no consiguen expresar, y es precisamente eso lo que intento transmitir en cada interpretación.",
       "Mi objetivo es seguir creciendo como músico, explorando nuevas formas de expresión y ofreciendo propuestas musicales cuidadas, personales y adaptadas a cada ocasión."
+    ]
+  },
+  "education": {
+    "eyebrow": "Trayectoria Académica y Escénica",
+    "title": "Formación y recorrido musical",
+    "photoUrl": "",
+    "photoAlt": "Fotografía de Paula Balbín en concierto o formación",
+    "photoPlaceholder": "Espacio para fotografía de formación",
+    "specialties": [
+      "Orquestas sinfónicas (OSV, JONC, JOSB y ESMUC)",
+      "Música de cámara y clases magistrales",
+      "Fusiones modernas (Big Band, electrónica y TV)",
+      "Más de 5 años en ceremonias y eventos"
+    ],
+    "paragraphs": [
+      "Mi trayectoria musical se ha desarrollado principalmente dentro del ámbito de la música clásica, una formación que me ha permitido crecer como intérprete y adquirir una sólida base técnica y artística. A lo largo de estos años he tenido la oportunidad de formar parte de diferentes orquestas sinfónicas, entre ellas la Orquestra Simfònica del Vallès (OSV), la Jove Orquestra Nacional de Catalunya (JONC), la Jove Orquestra Simfònica de Barcelona (JOSB) y la Orquesta Sinfónica de la ESMUC. Estas experiencias me han permitido trabajar bajo la dirección de diferentes maestros, como Xavier Puig, Isabel Rubio, Andrés Salado y Josep Caballé, entre otros, y participar en proyectos de gran riqueza musical y artística.",
+      "También he desarrollado una importante trayectoria en el ámbito de la música de cámara, así como la oportunidad de ampliar mi formación mediante clases magistrales y encuentros musicales con intérpretes y profesores de reconocido prestigio, como Vlad Stanculeasa, Helena Satué, Kennedy Moretti, Rosalia Lasheras, Abel Tomàs y Arnau Tomàs, entre otros.",
+      "Aunque mi formación es fundamentalmente clásica, siempre me ha interesado explorar otros lenguajes y posibilidades musicales. He participado en proyectos que combinan la música clásica con estilos modernos, como formaciones de big band con sección de cuerda, propuestas que fusionan la música clásica con la electrónica y el techno junto a DJ, y otros formatos que buscan romper las fronteras entre géneros. También he tenido la oportunidad de llevar mi música a la televisión, participando en proyectos audiovisuales y musicales.",
+      "Paralelamente a mi formación académica, llevo más de cinco años trabajando como músico en ceremonias y acontecimientos especiales. Esta experiencia ocupa un lugar muy importante en mi trayectoria, ya que me ha permitido comprender el valor de la música como vehículo de emociones y como parte de momentos irrepetibles."
     ]
   },
   "services": {

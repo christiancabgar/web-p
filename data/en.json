@@ -5,29 +5,44 @@
   },
   "nav": {
     "presentation": "Biography",
+    "education": "Education",
     "services": "Services & Rates",
     "gallery": "Gallery"
   },
   "presentation": {
-    "eyebrow": "Background & Artistic Profile",
+    "eyebrow": "Artistic Profile",
     "title": "Classical sensitivity and musical versatility for unforgettable moments",
     "photoUrl": "assets/portrait.jpeg",
     "photoAlt": "Portrait of Paula Balbín with violin",
     "photoPlaceholder": "Portrait photograph placeholder",
     "specialties": [
       "Violin & classical voice (ESMUC)",
-      "Symphonic & chamber music performance",
-      "Modern crossovers (Big Band, electronic & television)",
-      "Over 5 years performing at ceremonies and special events"
+      "Expressive, heartfelt live performances",
+      "Tailored proposals for every occasion"
     ],
     "paragraphs": [
       "I am Paula Balbín, a violinist and singer currently in the final year of my Bachelor of Music at the Escola Superior de Música de Catalunya (ESMUC), majoring in violin with classical voice as my second instrument.",
-      "My musical path has developed primarily within the realm of classical music, a training that has allowed me to grow as a performer and build a solid technical and artistic foundation. Over the years, I have had the opportunity to perform with several symphony orchestras, including the Orquestra Simfònica del Vallès (OSV), the Jove Orquestra Nacional de Catalunya (JONC), the Jove Orquestra Simfònica de Barcelona (JOSB), and the ESMUC Symphony Orchestra. These experiences have enabled me to work under the baton of renowned conductors and take part in projects of great musical and artistic richness.",
-      "I have also built extensive experience in chamber music and broadened my training through masterclasses and musical encounters with prestigious performers and professors such as Vlad Stanculeasa, Helena Satué, Kennedy Moretti, Rosalia Lasheras, Abel Tomàs, and Arnau Tomàs, among others.",
-      "Although my background is fundamentally classical, I have always been drawn to exploring other musical languages and possibilities. I have taken part in projects that blend classical music with modern styles—such as big band ensembles with string sections, fusion projects combining classical music with electronic and techno music alongside DJs, and other formats that seek to break down boundaries between genres. I have also had the opportunity to bring my music to television, participating in audiovisual and musical productions.",
-      "Alongside my academic training, I have been working for over five years as a musician for ceremonies and special events. This experience holds a very important place in my career, as it has allowed me to understand the value of music as a vehicle for emotion and as an essential part of once-in-a-lifetime moments.",
       "I am passionate about accompanying people during meaningful moments in their lives, placing my sensitivity and musical experience at the service of each occasion. I believe music has the power to give voice to what words sometimes cannot express, and that is precisely what I strive to convey in every performance.",
       "My goal is to continue growing as a musician, exploring new forms of expression and offering thoughtful, personal musical proposals tailored to every occasion."
+    ]
+  },
+  "education": {
+    "eyebrow": "Academic & Stage Background",
+    "title": "Education & musical journey",
+    "photoUrl": "",
+    "photoAlt": "Photograph of Paula Balbín in concert or training",
+    "photoPlaceholder": "Education photograph placeholder",
+    "specialties": [
+      "Symphony orchestras (OSV, JONC, JOSB & ESMUC)",
+      "Chamber music & masterclasses",
+      "Modern crossovers (Big Band, electronic & TV)",
+      "Over 5 years in ceremonies & events"
+    ],
+    "paragraphs": [
+      "My musical path has developed primarily within the realm of classical music, a training that has allowed me to grow as a performer and build a solid technical and artistic foundation. Over the years, I have had the opportunity to perform with several symphony orchestras, including the Orquestra Simfònica del Vallès (OSV), the Jove Orquestra Nacional de Catalunya (JONC), the Jove Orquestra Simfònica de Barcelona (JOSB), and the ESMUC Symphony Orchestra. These experiences have enabled me to work under the baton of renowned conductors, such as Xavier Puig, Isabel Rubio, Andrés Salado, and Josep Caballé, among others, and take part in projects of great musical and artistic richness.",
+      "I have also built extensive experience in chamber music and broadened my training through masterclasses and musical encounters with prestigious performers and professors such as Vlad Stanculeasa, Helena Satué, Kennedy Moretti, Rosalia Lasheras, Abel Tomàs, and Arnau Tomàs, among others.",
+      "Although my background is fundamentally classical, I have always been drawn to exploring other musical languages and possibilities. I have taken part in projects that blend classical music with modern styles—such as big band ensembles with string sections, fusion projects combining classical music with electronic and techno music alongside DJs, and other formats that seek to break down boundaries between genres. I have also had the opportunity to bring my music to television, participating in audiovisual and musical productions.",
+      "Alongside my academic training, I have been working for over five years as a musician for ceremonies and special events. This experience holds a very important place in my career, as it has allowed me to understand the value of music as a vehicle for emotion and as an essential part of once-in-a-lifetime moments."
     ]
   },
   "services": {

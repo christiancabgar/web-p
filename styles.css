@@ -318,7 +318,7 @@ body {
   background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-primary) 60%, transparent 100%);
 }
 
-/* --- PESTAÑA 1: PRESENTACIÓN / TRAYECTORIA --- */
+/* --- PESTAÑAS 1 Y 2: PRESENTACIÓN Y FORMACIÓN --- */
 .bio-layout {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -405,7 +405,7 @@ body {
   line-height: 1.8;
 }
 
-/* --- PESTAÑA 2: SERVICIOS Y TARIFAS --- */
+/* --- PESTAÑA 3: SERVICIOS Y TARIFAS --- */
 .event-selector {
   display: flex;
   justify-content: center;
@@ -575,7 +575,7 @@ body {
   font-style: italic;
 }
 
-/* --- PESTAÑA 3: GALERÍA --- */
+/* --- PESTAÑA 4: GALERÍA --- */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -706,6 +706,33 @@ body {
 }
 
 /* --- RESPONSIVE --- */
+@media (max-width: 960px) {
+  .header-inner {
+    gap: 1rem;
+  }
+
+  .brand-logo {
+    max-width: 190px;
+  }
+
+  .header-controls {
+    gap: 0.9rem;
+  }
+
+  .main-nav {
+    gap: 0.2rem;
+  }
+
+  .nav-tab {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .lang-switcher {
+    padding-left: 0.75rem;
+  }
+}
+
 @media (max-width: 920px) {
   .bio-layout {
     grid-template-columns: 1fr;
@@ -726,7 +753,7 @@ body {
 
 @media (max-width: 740px) {
   :root {
-    --header-height: 188px;
+    --header-height: 226px;
   }
 
   .header-inner {
@@ -745,6 +772,7 @@ body {
 
   .brand-logo {
     height: 72px;
+    max-width: 260px;
   }
 
   .header-controls {

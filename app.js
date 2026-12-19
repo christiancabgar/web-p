@@ -1,6 +1,6 @@
 (() => {
   const SUPPORTED_LANGS = ["ca", "es", "en"];
-  const VALID_TABS = ["presentacio", "serveis", "galeria"];
+  const VALID_TABS = ["presentacio", "formacio", "serveis", "galeria"];
 
   const state = {
     lang: localStorage.getItem("portfolio_lang") || "ca",
@@ -34,7 +34,7 @@
     }
   }
 
-  // Sincronización inicial con el hash de la URL (#presentacio, #serveis, #galeria)
+  // Sincronización inicial con el hash de la URL (#presentacio, #formacio, #serveis, #galeria)
   function getTabFromHash() {
     const hash = window.location.hash.replace("#", "").trim();
     return VALID_TABS.includes(hash) ? hash : "presentacio";
@@ -90,6 +90,7 @@
 
     // Pestañas y selector de idioma
     document.getElementById("tab-btn-presentacio").textContent = d.nav.presentation;
+    document.getElementById("tab-btn-formacio").textContent = d.nav.education;
     document.getElementById("tab-btn-serveis").textContent = d.nav.services;
     document.getElementById("tab-btn-galeria").textContent = d.nav.gallery;
 
@@ -97,23 +98,24 @@
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
 
-    renderPresentation(d.presentation);
+    renderEditorialSection(d.presentation, "bio");
+    renderEditorialSection(d.education, "edu");
     renderServices(d.services, d.contact);
     renderGallery(d.gallery);
     renderFooter(d.artist, d.contact);
   }
 
-  function renderPresentation(pres) {
-    document.getElementById("bio-eyebrow").textContent = pres.eyebrow;
-    document.getElementById("bio-title").textContent = pres.title;
+  function renderEditorialSection(section, prefix) {
+    if (!section) return;
 
-    const imgEl = document.getElementById("bio-image");
-    const fallbackEl = document.getElementById("bio-image-fallback");
-    fallbackEl.querySelector("span").textContent = pres.photoPlaceholder;
+    document.getElementById(`${prefix}-eyebrow`).textContent = section.eyebrow;
+    document.getElementById(`${prefix}-title`).textContent = section.title;
 
-    if (pres.photoUrl) {
-      imgEl.src = pres.photoUrl;
-      imgEl.alt = pres.photoAlt || pres.title;
+    const imgEl = document.getElementById(`${prefix}-image`);
+    const fallbackEl = document.getElementById(`${prefix}-image-fallback`);
+    fallbackEl.querySelector("span").textContent = section.photoPlaceholder;
+
+    if (section.photoUrl) {
       imgEl.onload = () => {
         imgEl.classList.add("loaded");
         fallbackEl.style.display = "none";
@@ -122,22 +124,32 @@
         imgEl.classList.remove("loaded");
         fallbackEl.style.display = "flex";
       };
+      imgEl.src = section.photoUrl;
+      imgEl.alt = section.photoAlt || section.title;
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        imgEl.classList.add("loaded");
+        fallbackEl.style.display = "none";
+      }
     } else {
+      imgEl.onload = null;
+      imgEl.onerror = null;
+      imgEl.removeAttribute("src");
+      imgEl.alt = "";
       imgEl.classList.remove("loaded");
       fallbackEl.style.display = "flex";
     }
 
-    const specList = document.getElementById("bio-specialties");
+    const specList = document.getElementById(`${prefix}-specialties`);
     specList.innerHTML = "";
-    pres.specialties.forEach((item) => {
+    (section.specialties || []).forEach((item) => {
       const li = document.createElement("li");
       li.textContent = item;
       specList.appendChild(li);
     });
 
-    const paragraphsContainer = document.getElementById("bio-paragraphs");
+    const paragraphsContainer = document.getElementById(`${prefix}-paragraphs`);
     paragraphsContainer.innerHTML = "";
-    pres.paragraphs.forEach((text) => {
+    (section.paragraphs || []).forEach((text) => {
       const p = document.createElement("p");
       p.textContent = text;
       paragraphsContainer.appendChild(p);

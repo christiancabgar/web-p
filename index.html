@@ -28,6 +28,7 @@
       <div class="header-controls">
         <nav class="main-nav" aria-label="Navegació principal" id="main-nav">
           <button class="nav-tab active" data-tab="presentacio" id="tab-btn-presentacio">Presentació</button>
+          <button class="nav-tab" data-tab="formacio" id="tab-btn-formacio">Formació</button>
           <button class="nav-tab" data-tab="serveis" id="tab-btn-serveis">Serveis i Tarifes</button>
           <button class="nav-tab" data-tab="galeria" id="tab-btn-galeria">Galeria</button>
         </nav>
@@ -46,7 +47,7 @@
   <main class="container main-content">
     <div id="status-banner" class="status-banner hidden" role="alert"></div>
 
-    <!-- PESTAÑA 1: PRESENTACIÓN / TRAYECTORIA -->
+    <!-- PESTAÑA 1: PRESENTACIÓN -->
     <section id="panel-presentacio" class="tab-panel active" aria-labelledby="tab-btn-presentacio">
       <div class="bio-layout">
         <aside class="bio-sidebar">
@@ -68,7 +69,29 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: SERVICIOS Y PRECIOS (EVENTO + MODIFICADOR DE GAMA) -->
+    <!-- PESTAÑA 2: FORMACIÓN -->
+    <section id="panel-formacio" class="tab-panel" aria-labelledby="tab-btn-formacio">
+      <div class="bio-layout">
+        <aside class="bio-sidebar">
+          <div class="portrait-frame">
+            <img id="edu-image" src="" alt="" />
+            <div class="portrait-placeholder" id="edu-image-fallback">
+              <span>Espai per a fotografia de formació</span>
+            </div>
+          </div>
+          <ul class="specialties-list" id="edu-specialties"></ul>
+        </aside>
+
+        <article class="bio-editorial">
+          <p class="eyebrow" id="edu-eyebrow"></p>
+          <h2 class="section-title" id="edu-title"></h2>
+          <div class="ornament-divider left" aria-hidden="true"><span>✦</span></div>
+          <div class="bio-paragraphs" id="edu-paragraphs"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: SERVICIOS Y PRECIOS (EVENTO + MODIFICADOR DE GAMA) -->
     <section id="panel-serveis" class="tab-panel" aria-labelledby="tab-btn-serveis">
       <div class="section-header-centered">
         <p class="eyebrow" id="services-eyebrow"></p>
@@ -92,7 +115,7 @@
       <p class="services-footnote" id="services-footnote"></p>
     </section>
 
-    <!-- PESTAÑA 3: GALERÍA MULTIMEDIA -->
+    <!-- PESTAÑA 4: GALERÍA MULTIMEDIA -->
     <section id="panel-galeria" class="tab-panel" aria-labelledby="tab-btn-galeria">
       <div class="section-header-centered">
         <p class="eyebrow" id="gallery-eyebrow"></p>
