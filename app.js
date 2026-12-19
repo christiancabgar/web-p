@@ -288,7 +288,15 @@
   }
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+    btn.addEventListener("click", () => {
+      const targetTab = btn.dataset.tab;
+      if (targetTab === state.tab) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setActiveTab(targetTab);
+    });
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
