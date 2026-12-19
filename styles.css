@@ -16,6 +16,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --transition: 0.25s ease;
+  --header-height: 162px;
 }
 
 *,
@@ -70,12 +71,16 @@ body {
 
 /* --- HEADER & NAVEGACIÓN --- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   background: rgba(8, 7, 6, 0.9);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--gold-border);
+  transform: translateZ(0);
   transition: background var(--transition), box-shadow var(--transition);
 }
 
@@ -202,7 +207,7 @@ body {
 /* --- MAIN & PESTAÑAS --- */
 .main-content {
   flex: 1;
-  padding-top: 2.25rem;
+  padding-top: calc(var(--header-height) + 2.25rem);
   padding-bottom: 4.5rem;
 }
 
@@ -398,11 +403,6 @@ body {
   margin-bottom: 1.35rem;
   font-size: 1.02rem;
   line-height: 1.8;
-}
-
-.bio-paragraphs p:first-child {
-  color: var(--text-primary);
-  font-size: 1.1rem;
 }
 
 /* --- PESTAÑA 2: SERVICIOS Y TARIFAS --- */
@@ -725,6 +725,10 @@ body {
 }
 
 @media (max-width: 740px) {
+  :root {
+    --header-height: 188px;
+  }
+
   .header-inner {
     flex-direction: column;
     align-items: stretch;
