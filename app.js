@@ -1,6 +1,26 @@
 (() => {
   const SUPPORTED_LANGS = ["ca", "es", "en"];
   const VALID_TABS = ["presentacio", "formacio", "serveis", "galeria"];
+  const LIGHTBOX_LABELS = {
+    ca: {
+      dialog: "Visor d'imatges",
+      close: "Tancar",
+      prev: "Imatge anterior",
+      next: "Imatge següent",
+    },
+    es: {
+      dialog: "Visor de imágenes",
+      close: "Cerrar",
+      prev: "Imagen anterior",
+      next: "Imagen siguiente",
+    },
+    en: {
+      dialog: "Image viewer",
+      close: "Close",
+      prev: "Previous image",
+      next: "Next image",
+    },
+  };
 
   const state = {
     lang: localStorage.getItem("portfolio_lang") || "ca",
@@ -9,8 +29,22 @@
     data: null,
   };
 
+  const lightboxState = {
+    items: [],
+    index: 0,
+    lastFocus: null,
+    touchStartX: 0,
+    touchStartY: 0,
+  };
+
   const siteHeader = document.querySelector(".site-header");
   const brandLink = document.querySelector(".brand-link");
+  const lightboxEl = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-image");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+  const lightboxCounter = document.getElementById("lightbox-counter");
 
   if (!SUPPORTED_LANGS.includes(state.lang)) {
     state.lang = "ca";
@@ -59,6 +93,76 @@
     updateHeaderScroll();
   }
 
+  // Visor ampliado de imágenes (Lightbox)
+  function updateLightboxLabels() {
+    if (!lightboxEl) return;
+    const labels = LIGHTBOX_LABELS[state.lang] || LIGHTBOX_LABELS.ca;
+    lightboxEl.setAttribute("aria-label", labels.dialog);
+    lightboxClose.setAttribute("aria-label", labels.close);
+    lightboxPrev.setAttribute("aria-label", labels.prev);
+    lightboxNext.setAttribute("aria-label", labels.next);
+  }
+
+  function showLightboxItem(index) {
+    const item = lightboxState.items[index];
+    if (!item) return;
+
+    lightboxState.index = index;
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.alt || "";
+
+    const isMultiple = lightboxState.items.length > 1;
+    lightboxEl.classList.toggle("is-single", !isMultiple);
+    lightboxCounter.textContent = isMultiple ? `${index + 1} / ${lightboxState.items.length}` : "";
+  }
+
+  function openLightbox(items, startIndex = 0) {
+    if (!lightboxEl || !items.length) return;
+
+    lightboxState.items = items;
+    lightboxState.lastFocus = document.activeElement;
+    updateLightboxLabels();
+    showLightboxItem(startIndex);
+
+    lightboxEl.classList.add("open");
+    lightboxEl.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lightbox-open");
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl || !lightboxEl.classList.contains("open")) return;
+
+    lightboxEl.classList.remove("open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lightbox-open");
+    lightboxImage.removeAttribute("src");
+    lightboxImage.alt = "";
+    lightboxState.items = [];
+
+    if (lightboxState.lastFocus && lightboxState.lastFocus.isConnected) {
+      lightboxState.lastFocus.focus();
+    }
+    lightboxState.lastFocus = null;
+  }
+
+  function navigateLightbox(delta) {
+    const total = lightboxState.items.length;
+    if (total <= 1) return;
+    const nextIndex = (lightboxState.index + delta + total) % total;
+    showLightboxItem(nextIndex);
+  }
+
+  function setPortraitZoomable(imgEl, enabled) {
+    if (enabled) {
+      imgEl.setAttribute("role", "button");
+      imgEl.setAttribute("tabindex", "0");
+    } else {
+      imgEl.removeAttribute("role");
+      imgEl.removeAttribute("tabindex");
+    }
+  }
+
   async function loadLanguageData(lang) {
     const banner = document.getElementById("status-banner");
     try {
@@ -71,6 +175,7 @@
       localStorage.setItem("portfolio_lang", lang);
       document.documentElement.lang = lang;
       banner.classList.add("hidden");
+      closeLightbox();
       renderAll();
       updateHeaderScroll();
     } catch (error) {
@@ -98,6 +203,7 @@
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
 
+    updateLightboxLabels();
     renderEditorialSection(d.presentation, "bio");
     renderEditorialSection(d.education, "edu");
     renderServices(d.services, d.contact);
@@ -118,16 +224,19 @@
     if (section.photoUrl) {
       imgEl.onload = () => {
         imgEl.classList.add("loaded");
+        setPortraitZoomable(imgEl, true);
         fallbackEl.style.display = "none";
       };
       imgEl.onerror = () => {
         imgEl.classList.remove("loaded");
+        setPortraitZoomable(imgEl, false);
         fallbackEl.style.display = "flex";
       };
       imgEl.src = section.photoUrl;
       imgEl.alt = section.photoAlt || section.title;
       if (imgEl.complete && imgEl.naturalWidth > 0) {
         imgEl.classList.add("loaded");
+        setPortraitZoomable(imgEl, true);
         fallbackEl.style.display = "none";
       }
     } else {
@@ -136,6 +245,7 @@
       imgEl.removeAttribute("src");
       imgEl.alt = "";
       imgEl.classList.remove("loaded");
+      setPortraitZoomable(imgEl, false);
       fallbackEl.style.display = "flex";
     }
 
@@ -220,35 +330,47 @@
   }
 
   function renderGallery(gallery) {
+    if (!gallery) return;
+
     document.getElementById("gallery-eyebrow").textContent = gallery.eyebrow;
     document.getElementById("gallery-title").textContent = gallery.title;
-    document.getElementById("gallery-intro").textContent = gallery.intro;
 
     const grid = document.getElementById("gallery-grid");
     grid.innerHTML = "";
 
-    gallery.videos.forEach((video) => {
-      const article = document.createElement("article");
-      article.className = "video-card";
+    (gallery.photos || []).forEach((photo) => {
+      if (!photo.src) return;
 
-      article.innerHTML = `
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtubeId)}"
-            title="${escapeHtml(video.title)}"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="video-meta">
-          <span class="video-tag">${escapeHtml(video.tag)}</span>
-          <h3 class="video-title">${escapeHtml(video.title)}</h3>
-          <p class="video-desc">${escapeHtml(video.description)}</p>
-        </div>
-      `;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "photo-card";
 
-      grid.appendChild(article);
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt || gallery.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      img.addEventListener("error", () => {
+        card.classList.add("is-broken");
+      });
+
+      card.addEventListener("click", () => {
+        const visibleImgs = Array.from(
+          grid.querySelectorAll(".photo-card:not(.is-broken) img")
+        );
+        const startIndex = visibleImgs.indexOf(img);
+        if (startIndex === -1) return;
+
+        const items = visibleImgs.map((el) => ({
+          src: el.currentSrc || el.getAttribute("src"),
+          alt: el.alt,
+        }));
+        openLightbox(items, startIndex);
+      });
+
+      card.appendChild(img);
+      grid.appendChild(card);
     });
   }
 
@@ -276,6 +398,92 @@
     const div = document.createElement("div");
     div.textContent = str ?? "";
     return div.innerHTML;
+  }
+
+  // Listeners de los retratos (Presentación y Formación) para abrir en lightbox
+  ["bio-image", "edu-image"].forEach((id) => {
+    const imgEl = document.getElementById(id);
+    if (!imgEl) return;
+
+    const openPortrait = () => {
+      if (!imgEl.classList.contains("loaded")) return;
+      openLightbox(
+        [{ src: imgEl.currentSrc || imgEl.getAttribute("src"), alt: imgEl.alt }],
+        0
+      );
+    };
+
+    imgEl.addEventListener("click", openPortrait);
+    imgEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPortrait();
+      }
+    });
+  });
+
+  // Listeners del lightbox (botones, fondo, teclado y swipe táctil)
+  if (lightboxEl) {
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxPrev.addEventListener("click", () => navigateLightbox(-1));
+    lightboxNext.addEventListener("click", () => navigateLightbox(1));
+
+    lightboxEl.addEventListener("click", (event) => {
+      if (event.target === lightboxEl || event.target.classList.contains("lightbox-figure")) {
+        closeLightbox();
+      }
+    });
+
+    lightboxEl.addEventListener(
+      "touchstart",
+      (event) => {
+        const touch = event.changedTouches[0];
+        lightboxState.touchStartX = touch.clientX;
+        lightboxState.touchStartY = touch.clientY;
+      },
+      { passive: true }
+    );
+
+    lightboxEl.addEventListener(
+      "touchend",
+      (event) => {
+        if (lightboxState.items.length <= 1) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - lightboxState.touchStartX;
+        const dy = touch.clientY - lightboxState.touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          navigateLightbox(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("keydown", (event) => {
+      if (!lightboxEl.classList.contains("open")) return;
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowLeft" && lightboxState.items.length > 1) {
+        navigateLightbox(-1);
+      } else if (event.key === "ArrowRight" && lightboxState.items.length > 1) {
+        navigateLightbox(1);
+      } else if (event.key === "Tab") {
+        const focusable =
+          lightboxState.items.length > 1
+            ? [lightboxClose, lightboxPrev, lightboxNext]
+            : [lightboxClose];
+        const currentIndex = focusable.indexOf(document.activeElement);
+        if (event.shiftKey) {
+          event.preventDefault();
+          const prevIndex = currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1;
+          focusable[prevIndex].focus();
+        } else {
+          event.preventDefault();
+          const nextIndex = (currentIndex + 1) % focusable.length;
+          focusable[nextIndex].focus();
+        }
+      }
+    });
   }
 
   // Event listeners de navegación, logo e idiomas
@@ -309,6 +517,7 @@
   });
 
   window.addEventListener("hashchange", () => {
+    closeLightbox();
     setActiveTab(getTabFromHash(), false);
   });
 

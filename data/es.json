@@ -188,21 +188,24 @@
     ]
   },
   "gallery": {
-    "eyebrow": "Muestra Audiovisual",
+    "eyebrow": "Muestra Artística",
     "title": "Actuaciones y directo",
-    "intro": "Una selección de interpretaciones a violín, voz y en formato de agrupación grabadas en directo y estudio.",
-    "videos": [
+    "photos": [
       {
-        "youtubeId": "ldCStLIHZEs",
-        "tag": "Violín Solista · Ceremonia",
-        "title": "Título de la actuación 1 (Sustituir ID de YouTube)",
-        "description": "Interpretación en directo en ceremonia acústica. Aquí podrás indicar la obra, el autor y el contexto de la grabación."
+        "src": "assets/gallery-1.jpeg",
+        "alt": "Paula G. Balbín actuando en directo"
       },
       {
-        "youtubeId": "5qap5aO4i9A",
-        "tag": "Canto & Acompañamiento",
-        "title": "Título de la actuación 2 (Sustituir ID de YouTube)",
-        "description": "Muestra vocal grabada en directo. Puedes ir añadiendo nuevos vídeos simplemente duplicando este bloque en el archivo JSON."
+        "src": "assets/gallery-2.jpeg",
+        "alt": "Interpretación de violín en evento"
+      },
+      {
+        "src": "assets/gallery-3.jpeg",
+        "alt": "Concierto y música en directo"
+      },
+      {
+        "src": "assets/gallery-4.jpeg",
+        "alt": "Actuación en ceremonia especial"
       }
     ]
   },

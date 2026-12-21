@@ -115,13 +115,12 @@
       <p class="services-footnote" id="services-footnote"></p>
     </section>
 
-    <!-- PESTAÑA 4: GALERÍA MULTIMEDIA -->
+    <!-- PESTAÑA 4: GALERÍA FOTOGRÁFICA -->
     <section id="panel-galeria" class="tab-panel" aria-labelledby="tab-btn-galeria">
       <div class="section-header-centered">
         <p class="eyebrow" id="gallery-eyebrow"></p>
         <h2 class="section-title" id="gallery-title"></h2>
         <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
-        <p class="section-intro" id="gallery-intro"></p>
       </div>
 
       <div class="gallery-grid" id="gallery-grid"></div>
@@ -169,6 +168,37 @@
       <p class="footer-copy" id="footer-copy"></p>
     </div>
   </footer>
+
+  <!-- VISOR AMPLIADO DE IMÁGENES (LIGHTBOX) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor d'imatges">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Tancar">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Imatge anterior">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" class="lightbox-image" src="" alt="" />
+    </figure>
+
+    <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Imatge següent">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
+  </div>
 
   <script src="app.js"></script>
 </body>

@@ -48,6 +48,10 @@ body {
     radial-gradient(circle at 12% 88%, rgba(207, 166, 104, 0.05) 0%, transparent 45%);
 }
 
+body.lightbox-open {
+  overflow: hidden;
+}
+
 .ambient-glow {
   position: fixed;
   top: -190px;
@@ -359,6 +363,17 @@ body {
 
 .portrait-frame img.loaded {
   display: block;
+  cursor: zoom-in;
+  transition: transform 0.35s ease;
+}
+
+.portrait-frame img.loaded:hover {
+  transform: scale(1.02);
+}
+
+.portrait-frame img.loaded:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -3px;
 }
 
 .portrait-placeholder {
@@ -575,64 +590,167 @@ body {
   font-style: italic;
 }
 
-/* --- PESTAÑA 4: GALERÍA --- */
+/* --- PESTAÑA 4: GALERÍA FOTOGRÁFICA --- */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  columns: 2;
+  column-gap: 1.5rem;
 }
 
-.video-card {
+.photo-card {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 0;
   background: var(--bg-surface);
   border: 1px solid var(--gold-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   overflow: hidden;
+  line-height: 0;
+  cursor: zoom-in;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  appearance: none;
   transition: border-color var(--transition);
 }
 
-.video-card:hover {
+.photo-card.is-broken {
+  display: none;
+}
+
+.photo-card:hover {
   border-color: var(--gold-border-strong);
 }
 
-.video-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #050404;
+.photo-card:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
 }
 
-.video-wrapper iframe {
-  position: absolute;
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.025);
+}
+
+/* --- LIGHTBOX --- */
+.lightbox {
+  position: fixed;
   inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.25rem 4.75rem;
+  background: rgba(6, 5, 4, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
-  border: 0;
+  margin: 0;
 }
 
-.video-meta {
-  padding: 1.35rem 1.5rem;
+.lightbox-image {
+  display: block;
+  max-width: min(92vw, 1280px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  transform: scale(0.97);
+  transition: transform 0.25s ease;
 }
 
-.video-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--gold-primary);
-  margin-bottom: 0.35rem;
+.lightbox.open .lightbox-image {
+  transform: scale(1);
 }
 
-.video-title {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 0.4rem;
+.lightbox-btn {
+  position: fixed;
+  z-index: 101;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(18, 16, 14, 0.85);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 999px;
+  color: var(--gold-light);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
 }
 
-.video-desc {
-  font-size: 0.9rem;
+.lightbox-btn:hover {
+  background: rgba(207, 166, 104, 0.2);
+  border-color: var(--gold-light);
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.lightbox-close {
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 1.25rem;
+}
+
+.lightbox-next {
+  right: 1.25rem;
+}
+
+.lightbox-counter {
+  position: fixed;
+  bottom: 1.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
   color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.lightbox.is-single .lightbox-prev,
+.lightbox.is-single .lightbox-next,
+.lightbox.is-single .lightbox-counter {
+  display: none;
 }
 
 /* --- FOOTER --- */
@@ -822,6 +940,35 @@ body {
   }
 
   .gallery-grid {
-    grid-template-columns: 1fr;
+    columns: 1;
+  }
+
+  .lightbox {
+    padding: 4.5rem 1rem 5.5rem;
+  }
+
+  .lightbox-image {
+    max-width: 100%;
+    max-height: calc(100vh - 10rem);
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: 2.65rem;
+    transform: translateY(50%);
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 6.5rem);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 6.5rem);
+  }
+
+  .lightbox-counter {
+    bottom: 2.65rem;
+    transform: translate(-50%, 50%);
   }
 }

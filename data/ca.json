@@ -188,21 +188,24 @@
     ]
   },
   "gallery": {
-    "eyebrow": "Mostra Audiovisual",
+    "eyebrow": "Mostra Artística",
     "title": "Actuacions i directe",
-    "intro": "Una selecció d'interpretacions a violí, veu i en format d'agrupació enregistrades en directe i estudi.",
-    "videos": [
+    "photos": [
       {
-        "youtubeId": "ldCStLIHZEs",
-        "tag": "Violí Solista · Cerimònia",
-        "title": "Títol de l'actuació 1 (Substituir ID de YouTube)",
-        "description": "Interpretació en directe en cerimònia acústica. Aquí podràs indicar l'obra, l'autor i el context de l'enregistrament."
+        "src": "assets/gallery-1.jpeg",
+        "alt": "Paula G. Balbín actuant en directe"
       },
       {
-        "youtubeId": "5qap5aO4i9A",
-        "tag": "Cant & Acompanyament",
-        "title": "Títol de l'actuació 2 (Substituir ID de YouTube)",
-        "description": "Mostra vocal enregistrada en directe. Pots anar afegint nous vídeos simplement duplicant aquest bloc al fitxer JSON."
+        "src": "assets/gallery-2.jpeg",
+        "alt": "Interpretació de violí en esdeveniment"
+      },
+      {
+        "src": "assets/gallery-3.jpeg",
+        "alt": "Concert i música en directe"
+      },
+      {
+        "src": "assets/gallery-4.jpeg",
+        "alt": "Actuació en cerimònia especial"
       }
     ]
   },

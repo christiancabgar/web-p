@@ -188,21 +188,24 @@
     ]
   },
   "gallery": {
-    "eyebrow": "Audiovisual Showcase",
+    "eyebrow": "Artistic Showcase",
     "title": "Live Performances",
-    "intro": "A curated selection of solo violin, vocal, and ensemble performances recorded live and in studio.",
-    "videos": [
+    "photos": [
       {
-        "youtubeId": "ldCStLIHZEs",
-        "tag": "Solo Violin · Ceremony",
-        "title": "Performance Title 1 (Replace YouTube ID)",
-        "description": "Live acoustic ceremony performance. Add the piece title, composer, and recording context here."
+        "src": "assets/gallery-1.jpeg",
+        "alt": "Paula G. Balbín performing live"
       },
       {
-        "youtubeId": "5qap5aO4i9A",
-        "tag": "Vocals & Accompaniment",
-        "title": "Performance Title 2 (Replace YouTube ID)",
-        "description": "Live vocal showcase. You can add new videos anytime by duplicating this block in the JSON file."
+        "src": "assets/gallery-2.jpeg",
+        "alt": "Live violin performance at an event"
+      },
+      {
+        "src": "assets/gallery-3.jpeg",
+        "alt": "Concert and live music performance"
+      },
+      {
+        "src": "assets/gallery-4.jpeg",
+        "alt": "Performance at a special ceremony"
       }
     ]
   },
